@@ -1,0 +1,963 @@
+SERVERS: [{"url":"https://api.practicesoftwaretesting.com","description":"Deployed environment"},{"url":"http://localhost:8091","description":"Local environment"}]
+SECURITY SCHEMES: {
+  "apiAuth": {
+    "type": "http",
+    "description": "Login with email and password to get the authentication token",
+    "bearerFormat": "JWT",
+    "scheme": "bearer"
+  }
+}
+GLOBAL SECURITY: undefined
+
+=== GET /brands ===
+summary: Retrieve all brands
+tags: ["Brand"]
+security: undefined
+  200: Successful operation | array<#/components/schemas/BrandResponse>
+  404: 
+  405: 
+
+=== POST /brands ===
+summary: Store new brand
+tags: ["Brand"]
+security: undefined
+body application/json: #/components/schemas/BrandRequest
+  201: Successful operation | #/components/schemas/BrandResponse
+  404: 
+  405: 
+  409: 
+  422: 
+
+=== GET /brands/{brandId} ===
+summary: Retrieve specific brand
+tags: ["Brand"]
+security: undefined
+params: *brandId in path {"type":"string"}
+  200: Successful operation | #/components/schemas/BrandResponse
+  404: 
+  405: 
+
+=== PUT /brands/{brandId} ===
+summary: Update specific brand
+tags: ["Brand"]
+security: undefined
+params: *brandId in path {"type":"string"}
+body application/json: #/components/schemas/BrandRequest
+  200: 
+  404: 
+  405: 
+  409: 
+  422: 
+
+=== DELETE /brands/{brandId} ===
+summary: Delete specific brand
+tags: ["Brand"]
+security: [{"apiAuth":[]}]
+params: *brandId in path {"type":"string"}
+  204: Successful operation
+  401: 
+  403: Forbidden
+  404: 
+  405: 
+  409: 
+  422: 
+
+=== PATCH /brands/{brandId} ===
+summary: Partially update specific brand
+tags: ["Brand"]
+security: undefined
+params: *brandId in path {"type":"string"}
+body application/json: #/components/schemas/BrandRequest
+  200: 
+  404: 
+  405: 
+  409: 
+  422: 
+
+=== GET /brands/search ===
+summary: Retrieve specific brands matching the search query
+tags: ["Brand"]
+security: undefined
+params: *q in query {"type":"string"}
+  200: Successful operation | array<#/components/schemas/BrandResponse>
+  404: 
+  405: 
+
+=== QUERY /brands/search ===
+summary: Retrieve specific brands matching the search query (HTTP QUERY)
+tags: ["Brand"]
+security: undefined
+body application/json: {*q:string(ex="Forge")}
+  200: Successful operation | array<#/components/schemas/BrandResponse>
+  415: Unsupported Media Type: the criteria must be sent as `application/json`
+
+=== POST /carts ===
+summary: Create a new cart
+tags: ["Cart"]
+security: undefined
+  201: Create cartId | {id:string(ex="1234")}
+  404: 
+  405: 
+  422: 
+
+=== POST /carts/{id} ===
+summary: Add item to cart
+tags: ["Cart"]
+security: undefined
+params: *id in path {"type":"string"}
+body application/json: {*product_id:string(ex="01HHJC7RERZ0M3VDGS6X9HM33A"), *quantity:integer(ex=1)}
+  200: Item added | {result:string(ex="item added or updated")}
+  404: 
+  405: 
+  422: 
+
+=== GET /carts/{cartId} ===
+summary: Retrieve specific cart
+tags: ["Cart"]
+security: undefined
+params: *cartId in path {"type":"string"}
+  200: Successful operation | #/components/schemas/CartResponse
+  404: 
+  405: 
+
+=== DELETE /carts/{cartId} ===
+summary: Delete Cart
+tags: ["Cart"]
+security: undefined
+params: *cartId in path {"type":"string"}
+  204: Successful operation
+  401: 
+  404: 
+  405: 
+  409: 
+  422: 
+
+=== PUT /carts/{cartId}/product/quantity ===
+summary: Update quantity of item in cart
+tags: ["Cart"]
+security: undefined
+params: *cartId in path {"type":"string"}
+body application/json: {*product_id:string(ex="01HHJC7RERZ0M3VDGS6X9HM33A"), *quantity:integer(ex=1)}
+  200: 
+  404: 
+  405: 
+  422: 
+
+=== DELETE /carts/{cartId}/product/{productId} ===
+summary: Delete product from cart
+tags: ["Cart"]
+security: undefined
+params: *cartId in path {"type":"string"}; *productId in path {"type":"string"}
+  204: Successful operation
+  401: 
+  404: 
+  405: 
+  409: 
+  422: 
+
+=== GET /categories/tree ===
+summary: Retrieve all categories (including subcategories)
+tags: ["Category"]
+security: undefined
+params: by_category_slug in query {"type":"string"}
+  200: Successful operation | array<#/components/schemas/CategoryTreeResponse>
+  404: 
+  405: 
+
+=== QUERY /categories/tree ===
+summary: Retrieve all categories including subcategories (HTTP QUERY)
+tags: ["Category"]
+security: undefined
+body application/json: {by_category_slug:string(ex="hand-tools")}
+  200: Successful operation | array<#/components/schemas/CategoryTreeResponse>
+  415: Unsupported Media Type: the criteria must be sent as `application/json`
+
+=== GET /categories ===
+summary: Retrieve all categories
+tags: ["Category"]
+security: undefined
+  200: Successful operation | array<#/components/schemas/CategoryResponse>
+  404: 
+  405: 
+
+=== POST /categories ===
+summary: Store new category
+tags: ["Category"]
+security: undefined
+body application/json: #/components/schemas/CategoryRequest
+  201: Successful operation | #/components/schemas/CategoryResponse
+  404: 
+  405: 
+  409: 
+  422: 
+
+=== GET /categories/tree/{categoryId} ===
+summary: Retrieve specific category (including subcategories)
+tags: ["Category"]
+security: undefined
+params: *categoryId in path {"type":"string"}
+  200: Successful operation | #/components/schemas/CategoryTreeResponse
+  404: 
+  405: 
+
+=== GET /categories/search ===
+summary: Retrieve specific categories matching the search query
+tags: ["Category"]
+security: undefined
+params: *q in query {"type":"string"}
+  200: Successful operation | array<#/components/schemas/CategoryResponse>
+  404: 
+  405: 
+
+=== QUERY /categories/search ===
+summary: Retrieve specific categories matching the search query (HTTP QUERY)
+tags: ["Category"]
+security: undefined
+body application/json: {*q:string(ex="tools")}
+  200: Successful operation | array<#/components/schemas/CategoryResponse>
+  415: Unsupported Media Type: the criteria must be sent as `application/json`
+
+=== PUT /categories/{categoryId} ===
+summary: Update specific category
+tags: ["Category"]
+security: undefined
+params: *categoryId in path {"type":"string"}
+body application/json: #/components/schemas/CategoryRequest
+  200: 
+  404: 
+  405: 
+  409: 
+  422: 
+
+=== DELETE /categories/{categoryId} ===
+summary: Delete specific category
+tags: ["Category"]
+security: [{"apiAuth":[]}]
+params: *categoryId in path {"type":"string"}
+  204: Successful operation
+  401: 
+  404: 
+  405: 
+  409: 
+  422: 
+
+=== PATCH /categories/{categoryId} ===
+summary: Partially update specific category
+tags: ["Category"]
+security: undefined
+params: *categoryId in path {"type":"string"}
+body application/json: #/components/schemas/CategoryRequest
+  200: 
+  404: 
+  405: 
+  409: 
+  422: 
+
+=== GET /messages ===
+summary: Retrieve messages
+tags: ["Contact"]
+security: [{"apiAuth":[]}]
+params: page in query {"type":"integer"}
+  200: Successful operation | {current_page:integer(ex=1), data:array, from:integer(ex=1), last_page:integer(ex=1), per_page:integer(ex=1), to:integer(ex=1), total:integer(ex=1)}
+  401: 
+  404: 
+  405: 
+
+=== POST /messages ===
+summary: Send new contact message
+tags: ["Contact"]
+security: undefined
+body application/json: #/components/schemas/ContactRequest
+  200: Result of the insert | {success:boolean(ex=true)}
+  404: 
+  405: 
+
+=== POST /messages/{messageId}/attach-file ===
+summary: Attach file to contact message
+tags: ["Contact"]
+security: undefined
+params: *messageId in path {"type":"string"}
+body multipart/form-data: {file:string(fmt=binary)}
+  200: Result of the file upload | {success:boolean(ex=true)}
+  404: 
+  405: 
+
+=== GET /messages/{messageId} ===
+summary: Retrieve specific message
+tags: ["Contact"]
+security: [{"apiAuth":[]}]
+params: *messageId in path {"type":"string"}
+  200: Successful operation | {"oneOf":[{"$ref":"#/components/schemas/ContactResponse"},{"$ref":"#/components/schemas/ContactResponseAuthenticated"}]}
+  401: 
+  404: 
+  405: 
+
+=== POST /messages/{messageId}/reply ===
+summary: Send new contact message
+tags: ["Contact"]
+security: [{"apiAuth":[]}]
+params: *messageId in path {"type":"string"}
+body application/json: #/components/schemas/ContactRequest
+  200: Successful operation | #/components/schemas/ContactReplyResponse
+  401: 
+  404: 
+  405: 
+
+=== PUT /messages/{messageId}/status ===
+summary: Set a new message status
+tags: ["Contact"]
+security: [{"apiAuth":[]}]
+params: *messageId in path {"type":"string"}
+body application/json: {status:string(enum=["NEW","ON_HOLD","IN_PROGRESS","RESOLVED"],ex="IN_PROGRESS")}
+  200: 
+  401: 
+  404: 
+  405: 
+
+=== GET /favorites ===
+summary: Retrieve all favorites
+tags: ["Favorite"]
+security: [{"apiAuth":[]}]
+  200: Successful operation | array<#/components/schemas/FavoriteWithProductResponse>
+  401: 
+  404: 
+  405: 
+
+=== POST /favorites ===
+summary: Store new favorite
+tags: ["Favorite"]
+security: [{"apiAuth":[]}]
+body application/json: #/components/schemas/FavoriteRequest
+  200: Successful operation | #/components/schemas/FavoriteResponse
+  401: 
+  404: 
+  405: 
+  409: 
+  422: 
+
+=== GET /favorites/{favoriteId} ===
+summary: Retrieve specific favorite
+tags: ["Favorite"]
+security: [{"apiAuth":[]}]
+params: *favoriteId in path {"type":"string"}
+  200: Successful operation | #/components/schemas/FavoriteResponse
+  401: 
+  404: 
+  405: 
+
+=== DELETE /favorites/{favoriteId} ===
+summary: Delete specific favorite
+tags: ["Favorite"]
+security: [{"apiAuth":[]}]
+params: *favoriteId in path {"type":"string"}
+  204: Successful operation
+  401: 
+  404: 
+  405: 
+  409: 
+  422: 
+
+=== GET /images ===
+summary: Retrieve all images
+tags: ["Image"]
+security: undefined
+  200: Successful operation | array<#/components/schemas/ImageResponse>
+  404: 
+  405: 
+
+=== GET /invoices ===
+summary: Retrieve all invoices
+tags: ["Invoice"]
+security: [{"apiAuth":[]}]
+params: page in query {"type":"integer"}
+  200: Successful operation | {current_page:integer(ex=1), data:array, from:integer(ex=1), last_page:integer(ex=1), per_page:integer(ex=1), to:integer(ex=1), total:integer(ex=1)}
+  401: 
+  404: 
+  405: 
+
+=== POST /invoices ===
+summary: Store new invoice
+tags: ["Invoice"]
+security: [{"apiAuth":[]}]
+body application/json: #/components/schemas/InvoiceRequest
+  200: Successful operation | #/components/schemas/InvoiceResponse
+  401: 
+  404: 
+  405: 
+  422: 
+
+=== POST /invoices/guest ===
+summary: Store new guest invoice
+tags: ["Invoice"]
+security: undefined
+body application/json: {"allOf":[{"$ref":"#/components/schemas/InvoiceRequest"},{"properties":{"guest_email":{"description":"Guest email address","type":"string","format":"email"},"guest_first_name":{"description":"Guest first name","type":"string"},"guest_last_n
+  200: Successful operation | #/components/schemas/InvoiceResponse
+  422: 
+
+=== GET /invoices/{invoiceId} ===
+summary: Retrieve specific invoice
+tags: ["Invoice"]
+security: [{"apiAuth":[]}]
+params: *invoiceId in path {"type":"string"}
+  200: Successful operation | #/components/schemas/InvoiceResponse
+  401: 
+  404: 
+  405: 
+
+=== PUT /invoices/{invoiceId} ===
+summary: Update specific invoice
+tags: ["Invoice"]
+security: [{"apiAuth":[]}]
+params: *invoiceId in path {"type":"string"}
+body application/json: #/components/schemas/InvoiceRequest
+  200: 
+  401: 
+  404: 
+  405: 
+  422: 
+
+=== PATCH /invoices/{invoiceId} ===
+summary: Partially update specific invoice
+tags: ["Invoice"]
+security: [{"apiAuth":[]}]
+params: *invoiceId in path {"type":"string"}
+body application/json: #/components/schemas/InvoiceRequest
+  200: 
+  401: 
+  404: 
+  405: 
+  422: 
+
+=== GET /invoices/{invoice_number}/download-pdf ===
+summary: Download already generated PDF of a specific invoice
+tags: ["Invoice"]
+security: [{"apiAuth":[]}]
+params: *invoice_number in path {"type":"string"}
+  200: Successful operation | #/components/schemas/InvoiceResponse
+  401: 
+  404: 
+  405: 
+
+=== GET /invoices/{invoice_number}/download-pdf-status ===
+summary: Retrieve the status of the PDF.
+tags: ["Invoice"]
+security: [{"apiAuth":[]}]
+params: *invoice_number in path {"type":"string"}
+  200: Successful operation | #/components/schemas/InvoiceResponse
+  401: 
+  404: 
+  405: 
+
+=== PUT /invoices/{invoiceId}/status ===
+summary: Update invoice status
+tags: ["Invoice"]
+security: [{"apiAuth":[]}]
+params: *invoiceId in path {"type":"string"}
+body application/json: {status:string(enum=["AWAITING_FULFILLMENT","ON_HOLD","AWAITING_SHIPMENT","SHIPPED","COMPLETED"]), status_message:string,null(minLen=5,maxLen=50)}
+  200: 
+  401: 
+  404: 
+  405: 
+  422: 
+
+=== GET /invoices/search ===
+summary: Retrieve specific invoices matching the search query
+tags: ["Invoice"]
+security: [{"apiAuth":[]}]
+params: *q in query {"type":"string"}; page in query {"type":"integer"}
+  200: Successful operation | {current_page:integer(ex=1), data:array, from:integer(ex=1), last_page:integer(ex=1), per_page:integer(ex=1), to:integer(ex=1), total:integer(ex=1)}
+  401: 
+  404: 
+  405: 
+
+=== QUERY /invoices/search ===
+summary: Retrieve specific invoices matching the search query (HTTP QUERY)
+tags: ["Invoice"]
+security: [{"apiAuth":[]}]
+body application/json: {*q:string(ex="INV-2026"), page:string(ex="1")}
+  200: Successful operation | {current_page:integer(ex=1), data:array, from:integer(ex=1), last_page:integer(ex=1), per_page:integer(ex=1), to:integer(ex=1), total:integer(ex=1)}
+  401: 
+  415: Unsupported Media Type: the criteria must be sent as `application/json`
+
+=== POST /payment/check ===
+summary: Check payment
+tags: ["Payment"]
+security: undefined
+body application/json: #/components/schemas/PaymentRequest
+  200: Successful operation | {message:string(ex="Success status")}
+
+=== GET /postcode-lookup ===
+summary: Lookup address details by postcode
+tags: ["Postcode"]
+security: undefined
+params: *country in query {"type":"string","maxLength":40}; *postcode in query {"type":"string","maxLength":10}; house_number in query {"type":"string","maxLength":10}
+  200: Address details | {street:string, house_number:string, city:string, state:string, country:string, postcode:string}
+  422: 
+  502: Upstream lookup failure
+
+=== GET /products ===
+summary: Retrieve all products
+tags: ["Product"]
+security: undefined
+params: by_brand in query {"type":"string"}; by_category in query {"type":"string"}; is_rental in query {"type":"string"}; between in query {"type":"string"}; sort in query {"type":"string"}; page in query {"type":"integer"}
+  200: Successful operation | {current_page:integer(ex=1), data:array, from:integer(ex=1), last_page:integer(ex=1), per_page:integer(ex=1), to:integer(ex=1), total:integer(ex=1)}
+  404: 
+  405: 
+
+=== POST /products ===
+summary: Store new product
+tags: ["Product"]
+security: undefined
+body application/json: #/components/schemas/ProductRequest
+  200: Successful operation | #/components/schemas/ProductResponse
+  404: 
+  405: 
+  422: 
+
+=== QUERY /products ===
+summary: Retrieve all products (HTTP QUERY)
+tags: ["Product"]
+security: undefined
+body application/json: {by_brand:string(ex="1"), by_category:string(ex="1"), is_rental:string(ex="false"), between:string(ex="price,10,30"), sort:string(ex="price,asc"), page:string(ex="1")}
+  200: Successful operation | {current_page:integer(ex=1), data:array, from:integer(ex=1), last_page:integer(ex=1), per_page:integer(ex=1), to:integer(ex=1), total:integer(ex=1)}
+  415: Unsupported Media Type: the criteria must be sent as `application/json`
+
+=== GET /products/{productId} ===
+summary: Retrieve specific product
+tags: ["Product"]
+security: undefined
+params: *productId in path {"type":"string"}
+  200: Successful operation | #/components/schemas/ProductResponse
+  404: 
+  405: 
+
+=== PUT /products/{productId} ===
+summary: Update specific product
+tags: ["Product"]
+security: undefined
+params: *productId in path {"type":"string"}
+body application/json: #/components/schemas/ProductRequest
+  200: 
+  404: 
+  405: 
+  422: 
+
+=== DELETE /products/{productId} ===
+summary: Delete specific product
+tags: ["Product"]
+security: [{"apiAuth":[]}]
+params: *productId in path {"type":"string"}
+  204: Successful operation
+  401: 
+  404: 
+  405: 
+  409: 
+  422: 
+
+=== PATCH /products/{productId} ===
+summary: Partially update specific product
+tags: ["Product"]
+security: undefined
+params: *productId in path {"type":"string"}
+body application/json: #/components/schemas/ProductRequest
+  200: 
+  404: 
+  405: 
+  422: 
+
+=== GET /products/{productId}/related ===
+summary: Retrieve related products
+tags: ["Product"]
+security: undefined
+params: *productId in path {"type":"string"}
+  200: Successful operation | array<#/components/schemas/ProductResponse>
+  404: 
+  405: 
+
+=== GET /products/search ===
+summary: Retrieve specific products matching the search query
+tags: ["Product"]
+security: undefined
+params: *q in query {"type":"string"}; page in query {"type":"integer"}
+  200: Successful operation | {current_page:integer(ex=1), data:array, from:integer(ex=1), last_page:integer(ex=1), per_page:integer(ex=1), to:integer(ex=1), total:integer(ex=1)}
+  404: 
+  405: 
+
+=== QUERY /products/search ===
+summary: Retrieve specific products matching the search query (HTTP QUERY)
+tags: ["Product"]
+security: undefined
+body application/json: {*q:string(ex="hammer"), page:string(ex="1")}
+  200: Successful operation | {current_page:integer(ex=1), data:array, from:integer(ex=1), last_page:integer(ex=1), per_page:integer(ex=1), to:integer(ex=1), total:integer(ex=1)}
+  415: Unsupported Media Type: the criteria must be sent as `application/json`
+
+=== GET /products/{productId}/specs ===
+summary: Retrieve specs for a product
+tags: ["Product Spec"]
+security: undefined
+params: *productId in path {"type":"string"}
+  200: Successful operation | array<#/components/schemas/ProductSpecResponse>
+
+=== POST /products/{productId}/specs ===
+summary: Add a spec to a product
+tags: ["Product Spec"]
+security: [{"apiAuth":[]}]
+params: *productId in path {"type":"string"}
+body application/json: {*spec_name:string(ex="Weight"), *spec_value:string(ex="1.5"), spec_unit:string,null(ex="kg")}
+  201: Spec created | #/components/schemas/ProductSpecResponse
+  401: 
+  422: 
+
+=== GET /products/{productId}/specs/{specId} ===
+summary: Retrieve a specific spec
+tags: ["Product Spec"]
+security: undefined
+params: *productId in path {"type":"string"}; *specId in path {"type":"string"}
+  200: Successful operation | #/components/schemas/ProductSpecResponse
+
+=== PUT /products/{productId}/specs/{specId} ===
+summary: Update a spec
+tags: ["Product Spec"]
+security: [{"apiAuth":[]}]
+params: *productId in path {"type":"string"}; *specId in path {"type":"string"}
+body application/json: {spec_name:string, spec_value:string, spec_unit:string,null}
+  200: 
+  401: 
+
+=== DELETE /products/{productId}/specs/{specId} ===
+summary: Delete a spec
+tags: ["Product Spec"]
+security: [{"apiAuth":[]}]
+params: *productId in path {"type":"string"}; *specId in path {"type":"string"}
+  204: Successful operation
+  401: 
+
+=== GET /product-specs/names ===
+summary: Retrieve all distinct spec names with their values
+tags: ["Product Spec"]
+security: undefined
+  200: Successful operation
+
+=== GET /reports/total-sales-per-country ===
+summary: Get total sales per country
+tags: ["Report"]
+security: [{"apiAuth":[]}]
+  200: Successful operation | array<{billing_country:string(ex="The Netherlands"), total_sales:string(ex="1234")}>
+  401: 
+  404: 
+
+=== GET /reports/top10-purchased-products ===
+summary: Get top 10 purchased products
+tags: ["Report"]
+security: [{"apiAuth":[]}]
+  200: Successful operation | array<{name:string(ex="item"), count:integer(ex=2)}>
+  401: 
+  404: 
+
+=== GET /reports/top10-best-selling-categories ===
+summary: Get top 10 best selling categories
+tags: ["Report"]
+security: [{"apiAuth":[]}]
+  200: Successful operation | array<{category_name:string(ex="item"), total_earned:string(ex="1234")}>
+  401: 
+  404: 
+
+=== GET /reports/total-sales-of-years ===
+summary: Get total sales of years
+tags: ["Report"]
+security: [{"apiAuth":[]}]
+params: years in query {"type":"integer","default":1}
+  200: Successful operation | array<{year:integer(ex=2022), total:number(ex=2)}>
+  401: 
+  404: 
+
+=== GET /reports/average-sales-per-month ===
+summary: Get average sales per month
+tags: ["Report"]
+security: [{"apiAuth":[]}]
+params: year in query {"type":"integer","default":2022}
+  200: Successful operation | array<{month:integer(ex=1), average:number(ex=2), amount:number(fmt=float,ex=9.99)}>
+  401: 
+  404: 
+
+=== GET /reports/average-sales-per-week ===
+summary: Get average sales per week
+tags: ["Report"]
+security: [{"apiAuth":[]}]
+params: year in query {"type":"integer","default":2022}
+  200: Successful operation | array<{week:integer(ex=1), average:number(ex=2), amount:number(fmt=number,ex=9.99)}>
+  401: 
+  404: 
+
+=== GET /reports/customers-by-country ===
+summary: Get customers by country
+tags: ["Report"]
+security: [{"apiAuth":[]}]
+  200: Successful operation | array<{amount:integer(ex=1), country:string(ex="The Netherlands")}>
+  401: 
+  404: 
+
+=== GET /sales-stream ===
+summary: Live sales feed over Server-Sent Events (SSE)
+tags: ["Stream"]
+security: undefined
+params: limit in query {"type":"integer","example":5}; interval in query {"type":"integer","example":500}; seed in query {"type":"integer","example":42}
+  200: An SSE stream. | {"description":"A sequence of SSE frames: an open event, then sale events (each with an id and a JSON payload), an occasional heartbeat, and a final end event.","type":"string"}
+
+=== POST /totp/setup ===
+summary: Setup TOTP for the authenticated user
+tags: ["TOTP"]
+security: [{"apiAuth":[]}]
+  200: TOTP setup successful | {secret:string, qrCodeUrl:string}
+  400: TOTP already enabled or another error | {error:string}
+
+=== POST /totp/verify ===
+summary: Verify TOTP code for the authenticated user
+tags: ["TOTP"]
+security: [{"apiAuth":[]}]
+body application/json: {access_token:string, totp:string(ex="123456")}
+  200: TOTP verified successfully | {message:string(ex="TOTP enabled successfully")}
+  400: Invalid TOTP code or another error | {error:string(ex="Invalid TOTP")}
+
+=== GET /users ===
+summary: Retrieve all users
+tags: ["User"]
+security: [{"apiAuth":[]}]
+params: page in query {"type":"integer"}
+  200: Successful operation | {current_page:integer(ex=1), data:array, from:integer(ex=1), last_page:integer(ex=1), per_page:integer(ex=1), to:integer(ex=1), total:integer(ex=1)}
+  400: Bad Request
+  401: 
+
+=== POST /users/register ===
+summary: Store new user
+tags: ["User"]
+security: undefined
+body application/json: #/components/schemas/UserRequest
+  201: Successful operation | #/components/schemas/UserResponse
+  400: Bad Request
+  401: 
+  403: Forbidden
+  409: 
+  422: 
+
+=== POST /users/login ===
+summary: Login customer
+tags: ["User"]
+security: undefined
+body application/json: {*email:string(ex="customer@practicesoftwaretesting.com"), *password:string(ex="welcome01")}
+  200: A token | {access_token:string(ex="super-secret-token"), token_type:string(ex="Bearer"), expires_in:number(ex=120)}
+  400: Invalid or expired token
+  401: 
+  403: Account disabled
+  423: Account locked, too many failed attempts
+
+=== POST /users/forgot-password ===
+summary: Request a new password
+tags: ["User"]
+security: undefined
+body application/json: {email:string(ex="customer@practicesoftwaretesting.com")}
+  200: 
+  400: Bad Request
+  401: 
+  403: Forbidden
+
+=== POST /users/change-password ===
+summary: Change password
+tags: ["User"]
+security: [{"apiAuth":[]}]
+body application/json: {current_password:string(ex="welcome01"), new_password:string(ex="welcome02"), new_password_confirmation:string(ex="welcome02")}
+  200: 
+  401: 
+
+=== GET /users/me ===
+summary: Retrieve current customer info
+tags: ["User"]
+security: [{"apiAuth":[]}]
+  200: A customer | #/components/schemas/UserResponse
+  401: 
+
+=== GET /users/logout ===
+summary: Logout - invalidate the token
+tags: ["User"]
+security: [{"apiAuth":[]}]
+  200: Result of logout | {message:string(ex="Successfully logged out")}
+  400: Bad Request
+  401: 
+
+=== GET /users/refresh ===
+summary: Retrieve a refreshed token
+tags: ["User"]
+security: [{"apiAuth":[]}]
+  200: A token | {access_token:string(ex="super-secret-token"), token_type:string(ex="Bearer"), expires_in:number(ex=120)}
+  400: Bad Request
+  401: 
+
+=== GET /users/{userId} ===
+summary: Retrieve specific user
+tags: ["User"]
+security: [{"apiAuth":[]}]
+params: *userId in path {"type":"string"}
+  200: Successful operation | #/components/schemas/UserResponse
+  401: 
+  404: 
+  405: 
+
+=== PUT /users/{userId} ===
+summary: Update specific user
+tags: ["User"]
+security: [{"apiAuth":[]}]
+params: *userId in path {"type":"string"}
+body application/json: #/components/schemas/UserRequest
+  200: 
+  401: 
+  403: Forbidden
+  405: 
+  409: 
+  422: 
+
+=== DELETE /users/{userId} ===
+summary: Delete specific user
+tags: ["User"]
+security: [{"apiAuth":[]}]
+params: *userId in path {"type":"string"}
+  204: Successful operation
+  401: 
+  403: Forbidden
+  404: 
+  405: 
+  409: 
+
+=== PATCH /users/{userId} ===
+summary: Partially update specific user
+tags: ["User"]
+security: [{"apiAuth":[]}]
+params: *userId in path {"type":"string"}
+body application/json: #/components/schemas/UserRequest
+  200: 
+  401: 
+  403: Forbidden
+  405: 
+  409: 
+  422: 
+
+=== GET /users/search ===
+summary: Retrieve specific users matching the search query
+tags: ["User"]
+security: [{"apiAuth":[]}]
+params: *q in query {"type":"string"}; page in query {"type":"integer"}
+  200: Successful operation | array<#/components/schemas/UserResponse>
+  401: 
+  404: 
+
+=== QUERY /users/search ===
+summary: Retrieve specific users matching the search query (HTTP QUERY)
+tags: ["User"]
+security: [{"apiAuth":[]}]
+body application/json: {*q:string(ex="Jane"), page:string(ex="1")}
+  200: Successful operation | array<#/components/schemas/UserResponse>
+  401: 
+  415: Unsupported Media Type: the criteria must be sent as `application/json`
+
+
+===== SCHEMAS =====
+
+## BrandRequest
+{name:string(ex="new brand"), slug:string(ex="new-brand")}
+
+## BrandResponse
+{id:string, name:string(ex="new brand"), slug:string(ex="new-brand")}
+
+## CartItemResponse
+{id:string}
+
+## CartResponse
+{id:string}
+
+## CategoryRequest
+{name:string(ex="new category"), slug:string(ex="new-category"), parent_id:string,null}
+
+## CategoryTreeResponse
+{id:string, parent_id:string,null, name:string(ex="new category"), slug:string(ex="new-category"), sub_categories:array}
+
+## CategoryResponse
+{id:string, parent_id:string,null, name:string(ex="new category"), slug:string(ex="new-category"), sub_categories:array}
+
+## ContactReplyResponse
+{message:string(ex="Reply message"), id:string(ex="1"), created_at:string(ex="2022-08-01 08:24:56"), user:#/components/schemas/UserResponse}
+
+## ContactRequest
+{name:string(maxLen=120,ex="John Doe"), email:string(maxLen=256,ex="john@doe.example"), *subject:string(maxLen=120,ex="website"), *message:string(maxLen=250,ex="Something is wrong with the website.")}
+
+## ContactRequestAuthenticated
+{*name:string(ex="John Doe"), subject:string(ex="website"), message:string(ex="Something is wrong with the website.")}
+
+## ContactResponse
+{name:string(ex="John Doe"), email:string(ex="john@doe.example"), subject:string(ex="website"), message:string(ex="Something is wrong with the website."), status:string(ex="NEW"), id:string(ex="1"), created_at:string(ex="2022-08-01 08:24:56")}
+
+## ContactResponseAuthenticated
+{user_id:string(ex="John Doe"), name:string(ex="John Doe"), email:string(ex="john@doe.example"), subject:string(ex="website"), message:string(ex="Something is wrong with the website."), status:string(ex="NEW"), id:string(ex="1"), created_at:string(ex="2022-08-01 08:24:56")}
+
+## ContactResponseFull
+{id:string(ex="01jnx2z1a6s8qx9z3hhqy3rdyp"), user_id:string(ex="01JNX24JV5Q3QFDB2ZPTRBMFN8"), name:string, email:string, subject:string(ex="test-subject"), message:string(ex="This is a test contact message."), status:string(ex="IN_PROGRESS"), created_at:string(ex="2025-03-09 09:14:49"), user:#/components/schemas/UserResponse, replies:array}
+desc: A detailed contact message response with user and replies
+
+## DownloadResponse
+{id:string, name:string, type:string, status:string, filename:string}
+
+## FavoriteRequest
+{product_id:string}
+
+## FavoriteResponse
+{product_id:string(ex="1234"), user_id:string(ex="1234"), id:string(ex="1234")}
+
+## FavoriteWithProductResponse
+{product_id:string(ex="1234"), user_id:string(ex="1234"), id:string(ex="1234"), product:#/components/schemas/ProductResponse}
+
+## InvoiceRequest
+{*billing_street:string, *billing_city:string, *billing_state:string, *billing_country:string, *billing_postal_code:string, *payment_method:string(enum=["bank-transfer","cash-on-delivery","credit-card","buy-now-pay-later","gift-card"]), *cart_id:string, *payment_details:object}
+
+## PaymentRequest
+{payment_method:string(enum=["bank-transfer","cash-on-delivery","credit-card","buy-now-pay-later","gift-card"]), payment_details:object}
+
+## CreditCardDetails
+{credit_card_number:string, expiration_date:string, cvv:string, card_holder_name:string}
+
+## GiftCardDetails
+{gift_card_number:string, validation_code:string}
+
+## CashOnDeliveryDetails
+{}
+desc: Placeholder for Cash on Delivery payment method
+
+## BankTransferDetails
+{bank_name:string, account_name:string, account_number:string}
+
+## BuyNowPayLaterDetails
+{monthly_installments:string}
+
+## InvoiceResponse
+{id:string(ex="01JFG8Q5XKZJY4BEYQ87PC2Q1Y"), user_id:string(ex="01JFG8Q5XKZJY4BEYQ87PC2Q1Y"), invoice_date:string(ex="2022-10-20 09:49:45"), invoice_number:string(ex="INV-2022000002"), billing_street:string, billing_city:string, billing_country:string, billing_state:string, billing_postal_code:string, additional_discount_percentage:number, additional_discount_amount:number, subtotal:number, total:number, status:string(ex="COMPLETED"), status_message:string(ex=""), invoicelines:array, created_at:string(ex="2022-08-01 08:24:56")}
+
+## InvoiceLineResponse
+{id:string(ex="01JFG8Q5XKZJY4BEYQ87PC2Q1Y"), invoice_id:string(ex="01JFG8Q5XKZJY4BEYQ87PC2Q1Y"), product_id:string(ex="01JFG8Q5XKZJY4BEYQ87PC2Q1Y"), unit_price:number, discount_percentage:number, discounted_price:number, quantity:integer, product:#/components/schemas/ProductResponse}
+
+## ProductRequest
+{name:string, description:string, price:number(ex=1.99), category_id:string(ex="01JFG8Q5XKZJY4BEYQ87PC2Q1Y"), brand_id:string(ex="01JFG8Q5XKZJY4BEYQ87PC2Q1Y"), product_image_id:string(ex="01JFG8Q5XKZJY4BEYQ87PC2Q1Y"), is_location_offer:boolean(ex=1), is_rental:boolean(ex=0), co2_rating:string(ex="A")}
+
+## ProductResponse
+{id:string(ex="01JFG8Q5XKZJY4BEYQ87PC2Q1Y"), name:string(ex="new brand"), description:string(ex="Lorum ipsum"), price:number(ex=9.99), is_location_offer:boolean(ex=1), is_rental:boolean(ex=0), in_stock:boolean(ex=0), co2_rating:string(ex="A"), is_eco_friendly:boolean(ex=true), brand:#/components/schemas/BrandResponse, category:#/components/schemas/CategoryResponse, product_image:#/components/schemas/ImageResponse}
+
+## ImageResponse
+{by_name:string, by_url:string, source_name:string, source_url:string, file_name:string, title:string, id:string}
+
+## ProductSpecRequest
+{*product_id:string, *spec_name:string(ex="Weight"), *spec_value:string(ex="1.5"), spec_unit:string,null(ex="kg")}
+
+## ProductSpecResponse
+{id:string, product_id:string, spec_name:string, spec_value:string, spec_unit:string,null}
+
+## UserRequest
+{*first_name:string(maxLen=40,ex="John"), *last_name:string(maxLen=20,ex="Doe"), address:object, phone:string(maxLen=24,ex="0987654321"), dob:string(fmt=date,ex="1970-01-01"), *password:string(fmt=password,minLen=8,ex="SuperSecure@123"), *email:string(fmt=email,maxLen=256,ex="john@doe.example")}
+
+## UserResponse
+{first_name:string(ex="John"), last_name:string(ex="Doe"), address:object, phone:string,null(ex="0987654321"), dob:string(ex="1970-01-01"), email:string(ex="john@doe.example"), id:string, provider:string,null, totp_enabled:boolean, enabled:boolean, failed_login_attempts:integer,null, created_at:string(ex="2022-08-01 08:24:56")}
