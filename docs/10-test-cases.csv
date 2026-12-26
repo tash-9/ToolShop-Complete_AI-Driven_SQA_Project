@@ -1,0 +1,101 @@
+ID,SRS ID,Preconditions,Steps,Test data,Expected result,Priority,Type,Technique
+TC-AUTH-001,FR-AUTH-01,Guest,Open /auth/login,-,Email password Login visible,P1,UI,use case
+TC-AUTH-002,FR-AUTH-02,Registered user,Login with valid credentials,own user from env,Leaves login page,P1,UI,use case
+TC-AUTH-003,FR-AUTH-03,On login,Submit unknown email,nobody@example.com / WrongPass1!,Invalid email or password,P1,UI,EP invalid
+TC-AUTH-004,FR-AUTH-03,API,POST /users/login unknown user,nobody@example.com,401 Unauthorized,P1,API,EP invalid
+TC-AUTH-005,FR-AUTH-04,API,POST login empty body,empty email and password,401 Invalid login request,P1,API,EP empty
+TC-AUTH-006,FR-AUTH-04,On login,Click Login with empty fields,empty,Stay on login,P1,UI,EP empty
+TC-AUTH-007,FR-AUTH-05,Guest,Click Register your account,-,/auth/register shows required fields,P1,UI,use case
+TC-AUTH-008,FR-AUTH-06,Unique email,POST /users/register valid adult,policy password dob 1994-05-12,201 and login works,P1,API,EP valid
+TC-AUTH-009,FR-AUTH-07,API,Register password length 7,7 chars,422 at least 8 characters,P1,API,BVA 7
+TC-AUTH-010,FR-AUTH-07,API,Register password length 8,8 valid chars not leaked,accepted if other fields valid,P1,API,BVA 8
+TC-AUTH-011,FR-AUTH-07,API,Register password length 9,9 valid chars,accepted if other fields valid,P1,API,BVA 9
+TC-AUTH-012,FR-AUTH-07,API,Register password short,short,422 password rules,P1,API,EP invalid
+TC-AUTH-013,FR-AUTH-08,API,Register dob under 18,2015-01-01,Customer must be 18 years old.,P1,API,BVA age
+TC-AUTH-014,FR-AUTH-08,API,Register dob adult,1994-05-12,Not rejected for age,P1,API,BVA age
+TC-AUTH-015,FR-AUTH-10,API,Forgot password unknown email,nobody@example.com,422 The selected email is invalid.,P2,API,EP invalid
+TC-AUTH-016,FR-AUTH-11,Logged in,Logout then GET /users/me,token,me returns 401,P1,API,state transition
+TC-AUTH-017,FR-AUTH-12,On login,Inspect password field,-,type=password,P3,UI,use case
+TC-AUTH-018,API-01,API,Login valid user,own user,access_token token_type expires_in 300,P1,API,use case
+TC-AUTH-019,API-02,API,Login wrong password,known email wrong password,401 no token,P1,API,EP invalid
+TC-AUTH-020,NFR-12,On login,Fail login,invalid,login-error visible,P1,UI,use case
+TC-CAT-001,FR-CAT-01,Guest,Open home,-,Product name and price visible,P1,UI,use case
+TC-CAT-002,FR-CAT-01,API,GET /products,page 1,200 data name and price,P1,API,use case
+TC-CAT-003,FR-CAT-02,API,GET /products,-,per_page 9,P1,API,BVA page size
+TC-CAT-004,FR-CAT-02,Home,Click Next,-,Page changes,P1,UI,state transition
+TC-CAT-005,FR-CAT-03,Home,Search pliers,pliers,Combination Pliers visible,P1,UI,EP valid
+TC-CAT-006,FR-CAT-03,Home,Search nonsense,zzzxxyyqq,Combination Pliers not visible,P1,UI,EP invalid
+TC-CAT-007,FR-CAT-03,API,GET /products/search?q=pliers,pliers,Combination Pliers in data,P1,API,EP valid
+TC-CAT-008,FR-CAT-04,Home after search,Reset search,X,Catalog returns,P2,UI,state transition
+TC-CAT-009,FR-CAT-05,Home,Sort Name A-Z,name asc,Names ordered,P2,UI,use case
+TC-CAT-010,FR-CAT-06,Home,Sort Price Low-High,price asc,Prices non-decreasing,P1,UI,use case
+TC-CAT-011,FR-CAT-06,API,GET /products?sort=price asc,-,First prices ascending,P1,API,use case
+TC-CAT-012,FR-CAT-08,Home,Check Pliers,category Pliers,Pliers products shown,P1,UI,EP valid
+TC-CAT-013,FR-CAT-09,Home,Check ForgeFlex Tools,brand,Brand filter applied,P2,UI,EP valid
+TC-CAT-014,FR-CAT-10,Home,Toggle eco filter,-,Checkbox can be checked,P2,UI,use case
+TC-CAT-015,FR-CAT-12,Home,Find Long Nose Pliers,-,Out of stock shown,P1,UI,EP stock
+TC-CAT-016,FR-CAT-12,API,GET Long Nose Pliers by current id from search,Long Nose Pliers,in_stock false,P1,API,EP stock
+TC-CAT-017,FR-CAT-13,Home,Open Categories,-,Hand Tools Power Tools Other,P2,UI,use case
+TC-CAT-018,API-03,API,GET /products page 9999,page 9999,200 empty data,P2,API,BVA page
+TC-CAT-019,NFR-01,API,Time GET /products,-,under 2000 ms,P1,API,NFR
+TC-CAT-020,FR-CAT-07,Home,Open sort,-,CO2 options present,P3,UI,use case
+TC-PROD-001,FR-PROD-01,Home,Open Combination Pliers,-,Detail name and price match,P1,UI,use case
+TC-PROD-002,FR-PROD-02,Detail,Read brand description,-,ForgeFlex Tools and description,P1,UI,use case
+TC-PROD-003,FR-PROD-03,Detail,Read specs,-,Handle Material Length Material Warranty Weight,P2,UI,use case
+TC-PROD-004,FR-PROD-04,Detail,Read related,-,Related products listed,P2,UI,use case
+TC-PROD-005,FR-PROD-05,Detail,Read quantity,-,Quantity 1,P1,UI,BVA min
+TC-PROD-006,FR-PROD-06,API,GET unknown product,does-not-exist,404 Requested item not found,P2,API,EP invalid
+TC-PROD-007,API-04,API,GET known product,Combination Pliers id,200 id name price in_stock,P1,API,use case
+TC-PROD-008,FR-PROD-03,API,GET specs,Combination Pliers id,specs array,P2,API,use case
+TC-PROD-009,FR-PROD-04,API,GET related,Combination Pliers id,200 array,P2,API,use case
+TC-PROD-010,FR-PROD-07,Logged in,POST /favorites,product_id,200 favourite id,P2,API,use case
+TC-CART-001,FR-CART-01,Detail,Add to cart,qty 1,Cart contains product,P1,UI,use case
+TC-CART-002,FR-CART-02,API,POST /carts,-,201 id,P1,API,use case
+TC-CART-003,FR-CART-03,API cart,Add qty 0,0,422 at least 1,P1,API,BVA 0
+TC-CART-004,FR-CART-03,API cart,Add qty 1,1,200 item added or updated,P1,API,BVA 1
+TC-CART-005,FR-CART-04,API cart,Add qty 99,99,200,P1,API,BVA 99
+TC-CART-006,FR-CART-04,API cart,Add qty 100,100,422 not greater than 99,P1,API,BVA 100
+TC-CART-007,FR-CART-05,API cart,Add unknown product,nope,422 selected product id is invalid,P1,API,EP invalid
+TC-CART-008,FR-CART-06,API cart,PUT quantity 2,2,stored quantity 2,P1,API,state transition
+TC-CART-009,FR-CART-07,API cart,DELETE line,product id,204,P1,API,state transition
+TC-CART-010,FR-CART-08,API cart,DELETE cart,cart id,204,P2,API,state transition
+TC-CART-011,NFR-10,Two tests,Each creates own cart,-,Different cart ids,P1,API,isolation
+TC-CHK-001,FR-CHK-01,Cart with item,POST /invoices/guest cash-on-delivery,NL address guest fields,201 invoice_number,P1,API,use case
+TC-CHK-002,FR-CHK-02,No token,POST /invoices,empty,401,P1,API,decision table auth
+TC-CHK-003,FR-CHK-03,API,POST guest empty,{},422 required fields,P1,API,EP empty
+TC-CHK-004,FR-CHK-05,API,POST /payment/check cash-on-delivery,empty details,Payment was successful,P1,API,decision table payment
+TC-CHK-005,FR-CHK-06,API,POST payment invalid card,bad number expiry cvv,422,P1,API,EP invalid
+TC-CHK-006,FR-CHK-07,API,GET postcode NL 1234AA 42,NL 1234AA 42,street city state returned,P2,API,use case
+TC-CHK-007,FR-CHK-08,API,GET postcode no params,-,422 country and postcode required,P2,API,EP empty
+TC-CHK-008,FR-CHK-09,Guest invoice,Compare total,qty 1 Combination Pliers 14.15,total 14.15,P1,API,use case
+TC-CHK-009,FR-CHK-10,Customer token,GET /invoices,-,200,P1,API,decision table role
+TC-CHK-010,FR-CHK-01,UI,Login add cart checkout,own user,Invoice or confirmation shown,P1,E2E,use case
+TC-CHK-011,FR-CHK-04,Spec,Read payment enum,-,five methods listed,P1,API,decision table payment
+TC-CHK-012,NFR-10,Two guest checkouts,Separate carts,-,Two invoice numbers,P1,API,isolation
+TC-ACC-001,FR-ACC-01,Logged in,GET /users/me,token,email matches,P1,API,use case
+TC-ACC-002,FR-ACC-02,No token,GET /users/me,-,401,P1,API,decision table auth
+TC-ACC-003,FR-ACC-02,Bad token,GET /users/me,not-a-token,401,P1,API,EP invalid
+TC-ACC-004,FR-ACC-03,Logged in,GET /users/refresh,token,new access_token,P2,API,state transition
+TC-ACC-005,FR-ACC-05,Customer,GET /users,customer token,403,P1,API,decision table role
+TC-ACC-006,FR-ACC-06,Customer,GET reports,customer token,403,P1,API,decision table role
+TC-ACC-007,FR-ACC-07,No token,GET /favorites,-,401,P1,API,decision table auth
+TC-ACC-008,NFR-03,Register or me,Inspect body,-,no password field,P1,API,security
+TC-ACC-009,NFR-05,Customer,GET /users,-,403,P1,API,security
+TC-ACC-010,FR-ACC-01,UI,Login then open account,own user,Profile reachable,P2,UI,use case
+TC-CON-001,FR-CON-01,Guest,Open /contact,-,subject message send visible,P1,UI,use case
+TC-CON-002,FR-CON-02,API,POST /messages empty,{},422 subject and message required,P1,API,EP empty
+TC-CON-003,FR-CON-03,API,POST invalid email,email bad,422 valid email address,P2,API,EP invalid
+TC-CON-004,FR-CON-04,API,POST valid message,name email subject message,200 status NEW,P1,API,EP valid
+TC-CON-005,FR-CON-05,Contact,Open subject list,-,six subjects,P2,UI,use case
+TC-CON-006,FR-CON-04,UI,Send valid contact form,unique message,success or confirmation,P1,UI,use case
+TC-ADM-001,FR-ADM-01,Admin,GET /users,admin token,200,P1,API,decision table role
+TC-ADM-002,FR-ADM-02,Admin,GET top10 products,admin token,200,P2,API,decision table role
+TC-ADM-003,FR-ADM-04,Admin,GET /users/me,admin token,role admin,P2,API,decision table role
+TC-ADM-004,FR-ADM-03,No token,DELETE /brands/{id},random id,401,P1,API,decision table auth
+TC-ADM-005,FR-ADM-03,No token,POST /brands,unique name,201 observed defect if auth required,P1,API,security
+TC-ISO-001,FR-CHK-10,Two customers,User B GET user A invoice,two tokens,B cannot read A invoice,P1,API,isolation
+TC-A11Y-001,NFR-07,Guest,axe login,-,0 critical,P1,UI,a11y
+TC-A11Y-002,NFR-08,Guest,axe home,-,0 critical,P1,UI,a11y
+TC-NFR-001,NFR-02,API,Time login,own user,under 2000 ms,P1,API,NFR
+TC-NFR-002,NFR-09,P1 UI,Run three browsers,@p1,pass on Chromium Firefox WebKit,P1,UI,compat
+TC-NFR-003,NFR-11,Repo,Search for passwords,-,no .env committed,P1,review,security
