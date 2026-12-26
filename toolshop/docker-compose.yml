@@ -1,0 +1,45 @@
+# Local Sprint 5 Toolshop for CI. Public practicesoftwaretesting.com shows a
+# Cloudflare bot check to GitHub-hosted runners, so the pipeline starts this
+# stack and points BASE_URL / API_URL at localhost.
+name: toolshop
+
+services:
+  laravel-api:
+    image: testsmith/practice-software-testing-sprint5-api:2.5
+    environment:
+      PHP_OPCACHE_VALIDATE_TIMESTAMPS: "1"
+      DB_PORT: "3306"
+      DB_HOST: mariadb
+      host: localhost
+      DISABLE_LOGGING: "true"
+    volumes:
+      - laravel-app-code:/var/www
+    depends_on:
+      - mariadb
+
+  angular-ui:
+    image: testsmith/practice-software-testing-sprint5-ui:2.5
+    ports:
+      - "4200:4200"
+    command: bash -c "ng serve --host 0.0.0.0 --port 4200"
+
+  web:
+    image: nginx:1.23.3-alpine
+    volumes:
+      - laravel-app-code:/var/www
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "8091:80"
+    depends_on:
+      - laravel-api
+
+  mariadb:
+    image: yobasystems/alpine-mariadb:10.6.11
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_USER: user
+      MYSQL_PASSWORD: root
+      MYSQL_DATABASE: toolshop
+
+volumes:
+  laravel-app-code:
